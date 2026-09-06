@@ -1,0 +1,32 @@
+@import 'tailwindcss';
+
+/* Palette carried over from the WordPress (Neve) theme so the new site still
+   looks like The Bridge, and stays coherent with the members' app (#120). */
+@theme {
+  --color-bridge-green: #226f55;
+  --color-bridge-green-dark: #1a5642;
+  --color-bridge-dark: #021d09;
+  --color-bridge-gold: #eebb44;
+  --color-bridge-gold-dark: #d4a32c;
+
+  --font-sans: 'Source Sans 3', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Bitter', ui-serif, Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-white text-neutral-900 font-sans antialiased;
+}
+
+/* Long-form content converted from WordPress lands inside .prose-bridge. */
+.prose-bridge :where(h2) { @apply font-display text-2xl md:text-3xl mt-10 mb-3 text-bridge-dark; }
+.prose-bridge :where(h3) { @apply font-display text-xl md:text-2xl mt-8 mb-2 text-bridge-dark; }
+.prose-bridge :where(p)  { @apply my-4 leading-relaxed text-neutral-800; }
+.prose-bridge :where(ul) { @apply my-4 list-disc pl-6 space-y-1; }
+.prose-bridge :where(ol) { @apply my-4 list-decimal pl-6 space-y-1; }
+.prose-bridge :where(a)  { @apply text-bridge-green underline underline-offset-2 hover:text-bridge-green-dark; }
+.prose-bridge :where(img) { @apply rounded-lg my-6; }
+.prose-bridge :where(blockquote) { @apply border-l-4 border-bridge-gold pl-4 italic my-6 text-neutral-700; }

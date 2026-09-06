@@ -1,0 +1,38 @@
+---
+import { getCollection, render } from 'astro:content';
+import type { GetStaticPaths } from 'astro';
+import Base from '../layouts/Base.astro';
+
+/**
+ * Serves every entry in the `pages` collection at the permalink recorded in its
+ * frontmatter, so URLs carried over from WordPress keep working.
+ */
+/**
+ * Permalinks owned by a dedicated .astro page in this directory. A markdown
+ * entry claiming one of these would collide at build time, so it is ignored
+ * here — useful because the WordPress extractor writes /contact/ as an archival
+ * draft while the live page is contact.astro.
+ */
+const RESERVED = new Set(['/', '/about/', '/contact/', '/news/', '/404/']);
+
+export const getStaticPaths = (async () => {
+  const pages = await getCollection(
+    'pages',
+    ({ data }) => !data.draft && !RESERVED.has(data.permalink),
+  );
+  return pages.map((page) => ({
+    params: { permalink: page.data.permalink.replace(/^\/|\/$/g, '') },
+    props: { page },
+  }));
+}) satisfies GetStaticPaths;
+
+const { page } = Astro.props;
+const { Content } = await render(page);
+---
+
+<Base title={page.data.title} description={page.data.description}>
+  <article class="mx-auto max-w-3xl px-4 py-12">
+    <h1 class="font-display text-3xl font-bold text-bridge-dark md:text-4xl">{page.data.title}</h1>
+    <div class="prose-bridge mt-8"><Content /></div>
+  </article>
+</Base>

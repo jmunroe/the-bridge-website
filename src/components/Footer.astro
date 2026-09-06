@@ -1,0 +1,44 @@
+---
+import { site } from '../site.config';
+const year = new Date().getFullYear();
+const mapHref = `https://maps.google.com/?q=${encodeURIComponent(site.address.mapQuery)}`;
+---
+
+<footer class="mt-16 bg-bridge-dark text-neutral-200">
+  <div class="mx-auto grid max-w-5xl gap-8 px-4 py-12 sm:grid-cols-2 md:grid-cols-3">
+    <div>
+      <h2 class="font-display text-lg font-bold text-white">{site.name}</h2>
+      <p class="mt-2 text-sm text-neutral-300">{site.tagline}</p>
+    </div>
+
+    <div>
+      <h2 class="font-display text-lg font-bold text-white">Sundays</h2>
+      <p class="mt-2 text-sm text-neutral-300">{site.services.summary}</p>
+      <address class="mt-2 text-sm text-neutral-300 not-italic">
+        <a href={mapHref} class="underline underline-offset-2 hover:text-bridge-gold">
+          {site.address.line1}, {site.address.city}, {site.address.province}
+        </a>
+      </address>
+    </div>
+
+    <div>
+      <h2 class="font-display text-lg font-bold text-white">Get in touch</h2>
+      <p class="mt-2 text-sm">
+        <a href={`mailto:${site.email}`} class="underline underline-offset-2 hover:text-bridge-gold">
+          {site.email}
+        </a>
+      </p>
+      <p class="mt-4 text-sm">
+        <a href={site.appUrl} rel="nofollow" class="underline underline-offset-2 hover:text-bridge-gold">
+          Members sign in →
+        </a>
+      </p>
+    </div>
+  </div>
+
+  <div class="border-t border-white/10">
+    <p class="mx-auto max-w-5xl px-4 py-4 text-xs text-neutral-400">
+      © {year} {site.name}, {site.address.city}, {site.address.province}
+    </p>
+  </div>
+</footer>

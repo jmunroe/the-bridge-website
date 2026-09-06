@@ -1,0 +1,31 @@
+{
+  "name": "the-bridge-website",
+  "version": "0.1.0",
+  "description": "Static public website for The Bridge, Huntsville — replaces the WordPress/MySQL stack",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "extract": "node scripts/extract-wordpress.mjs",
+    "deploy": "./scripts/deploy.sh"
+  },
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@astrojs/rss": "^4.0.19",
+    "@astrojs/sitemap": "^3.7.4",
+    "@tailwindcss/vite": "^4.3.3",
+    "astro": "^7.3.1",
+    "tailwindcss": "^4.3.3",
+    "zod": "^4.5.4"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.10",
+    "@types/turndown": "^5.0.6",
+    "turndown": "^7.2.4",
+    "typescript": "^6.0.3"
+  },
+  "private": true,
+  "type": "module"
+}

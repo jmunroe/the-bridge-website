@@ -1,0 +1,38 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+---
+
+<Base title="News" description="News and announcements from The Bridge in Huntsville.">
+  <div class="mx-auto max-w-3xl px-4 py-12">
+    <h1 class="font-display text-3xl font-bold text-bridge-dark md:text-4xl">News</h1>
+
+    {posts.length === 0 && (
+      <p class="mt-8 text-neutral-600">
+        No posts yet — run <code>npm run extract</code> to import them from the WordPress archive.
+      </p>
+    )}
+
+    <ul class="mt-8 space-y-8">
+      {
+        posts.map((post) => (
+          <li class="border-b border-neutral-200 pb-8 last:border-0">
+            <h2 class="font-display text-xl font-bold">
+              <a href={`/news/${post.id}/`} class="text-bridge-green hover:underline">{post.data.title}</a>
+            </h2>
+            <p class="mt-1 text-sm text-neutral-500">
+              <time datetime={post.data.date.toISOString()}>
+                {post.data.date.toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' })}
+              </time>
+            </p>
+            {post.data.description && <p class="mt-2 text-neutral-700">{post.data.description}</p>}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Base>

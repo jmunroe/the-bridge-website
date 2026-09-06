@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../site.config';
+
+const mapHref = `https://maps.google.com/?q=${encodeURIComponent(site.address.mapQuery)}`;
+---
+
+<Base
+  title="Contact"
+  description={`Find The Bridge in ${site.address.city}: ${site.services.summary}, ${site.address.line1}.`}
+>
+  <article class="mx-auto max-w-3xl px-4 py-12">
+    <h1 class="font-display text-3xl font-bold text-bridge-dark md:text-4xl">Contact</h1>
+
+    <p class="mt-6 font-display text-xl text-bridge-green">
+      Join us {site.services.day} mornings — {site.services.coffeeFrom} for coffee, worship at {
+        site.services.worshipAt
+      }.
+    </p>
+
+    <div class="mt-10 grid gap-10 sm:grid-cols-2">
+      <section>
+        <h2 class="font-display text-xl font-bold text-bridge-dark">Where we meet</h2>
+        <address class="mt-3 not-italic leading-relaxed text-neutral-800">
+          {site.address.line1}<br />
+          {site.address.city}, {site.address.province}
+        </address>
+        <p class="mt-2 text-sm text-neutral-600">{site.address.note}</p>
+        {
+          !site.address.isMailingAddress && (
+            <p class="mt-2 text-sm italic text-neutral-600">
+              Please note this is not a mailing address.
+            </p>
+          )
+        }
+        <p class="mt-3">
+          <a href={mapHref} class="text-bridge-green underline underline-offset-2">
+            Open in Google Maps →
+          </a>
+        </p>
+        <p class="mt-4 text-sm text-neutral-600">
+          Lots of parking! Please leave spaces nearest the door free for those with limited mobility.
+          Thanks!
+        </p>
+      </section>
+
+      <section>
+        <h2 class="font-display text-xl font-bold text-bridge-dark">Email</h2>
+        <p class="mt-3">
+          <a
+            href={`mailto:${site.email}`}
+            class="text-bridge-green underline underline-offset-2 break-words"
+          >
+            {site.email}
+          </a>
+        </p>
+      </section>
+    </div>
+  </article>
+</Base>

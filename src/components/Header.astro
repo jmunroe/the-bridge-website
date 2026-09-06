@@ -1,0 +1,45 @@
+---
+import { site } from '../site.config';
+
+const nav = [
+  { label: 'Home', href: '/' },
+  { label: 'About', href: '/about/' },
+  { label: 'News', href: '/news/' },
+  { label: 'Contact', href: '/contact/' },
+];
+
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+
+<header class="border-b border-neutral-200 bg-white">
+  <div class="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-4">
+    <a href="/" class="flex items-center gap-3">
+      <img src="/logo.png" alt="" width="40" height="40" class="h-10 w-10 object-contain" />
+      <span class="font-display text-xl font-bold text-bridge-dark">{site.name}</span>
+    </a>
+
+    <nav aria-label="Primary">
+      <ul class="flex items-center gap-1 sm:gap-2">
+        {
+          nav.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                aria-current={isCurrent(item.href) ? 'page' : undefined}
+                class:list={[
+                  'rounded px-2 py-1.5 text-sm font-semibold sm:px-3 sm:text-base',
+                  isCurrent(item.href)
+                    ? 'text-bridge-green underline underline-offset-4'
+                    : 'text-neutral-700 hover:text-bridge-green',
+                ]}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>

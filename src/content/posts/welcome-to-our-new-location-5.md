@@ -2,7 +2,7 @@
 title: "Welcome to our new location!"
 date: "2026-04-22T14:39:35"
 description: "We are learning some of God’s lessons for a young church, as we continue to work through Paul’s first letter to the Corinthians. We are finding God is both chal"
-draft: true # review before publishing
+draft: false
 wordpress:
   id: 1220
   link: "https://thebridgehuntsville.ca/welcome-to-our-new-location-5/"

@@ -2,7 +2,7 @@
 title: "Thank you!"
 date: "2026-03-01T02:50:32"
 description: "It may not have been the coldest night of the year, but it was pretty chilly! On Saturday, February 28, 2026, a team from The Bridge joined over one hundred oth"
-draft: true # review before publishing
+draft: false
 wordpress:
   id: 1207
   link: "https://thebridgehuntsville.ca/thank-you/"

@@ -2,7 +2,7 @@
 title: "Emmanuel – God with us"
 date: "2025-11-30T21:07:07"
 description: "It’s looking a lot like Christmas around Muskoka! Advent when we remember God coming to us that first Christmas. Jesus, was born a baby for us in Bethlehem, ent"
-draft: true # SUPERSEDED by emmanuel-god-with-us-2 — earlier wording of the same announcement
+draft: true # SUPERSEDED by emmanuel-god-with-us-2 — earlier wording of the same announcement; also advertises the old 21 Veterans Way address
 wordpress:
   id: 1169
   link: "https://thebridgehuntsville.ca/emmanuel-god-with-us/"

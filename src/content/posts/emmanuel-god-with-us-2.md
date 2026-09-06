@@ -2,7 +2,7 @@
 title: "Emmanuel – God with us"
 date: "2025-11-30T21:09:22"
 description: "It’s looking a lot like Christmas around Muskoka! Advent is the time we remember God coming into our broken world that first Christmas. Jesus, born a baby for u"
-draft: true # review before publishing
+draft: true # DO NOT PUBLISH — advertises the old 21 Veterans Way address
 wordpress:
   id: 1170
   link: "https://thebridgehuntsville.ca/emmanuel-god-with-us-2/"

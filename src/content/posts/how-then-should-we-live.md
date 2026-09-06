@@ -2,7 +2,7 @@
 title: "How then should we live?"
 date: "2026-01-10T15:57:48"
 description: "We return to our series on Paul’s first letter to the young church at Corinth. There is lots to learn, and lots to challenge us as we seek to follow Jesus. Come"
-draft: true # review before publishing
+draft: true # DO NOT PUBLISH — advertises the old 21 Veterans Way address
 wordpress:
   id: 1179
   link: "https://thebridgehuntsville.ca/how-then-should-we-live/"

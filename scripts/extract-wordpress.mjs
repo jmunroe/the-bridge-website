@@ -43,6 +43,10 @@ const SKIP_PAGE_SLUGS = new Set([
   '7ca6c-terms-and-privacy',
   '7ca6c-donate',
   'sample-page',
+  // The old /contact/ page. Its content is actively wrong — it advertises the
+  // pre-2026 address at 21 Veterans Way — and src/pages/contact.astro replaces
+  // it. Re-importing it would put the wrong address back in the repo.
+  '7ca6c-contact',
   // The front page. Its content is hand-written in src/pages/index.astro so the
   // hero and the three pillars can be laid out properly; extracting it here too
   // would create a second route claiming "/".

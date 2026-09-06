@@ -1,6 +1,6 @@
 # Migration plan — WordPress → static site
 
-Status: **scaffold built, content extracted, nothing deployed.**
+Status: **cutting over — WordPress being retired, static site going live.**
 Last updated 2026-09-06.
 
 Tracked in `jmunroe/the-bridge-app` under the `website` label:
@@ -105,14 +105,16 @@ later is a DNS change and nothing more, which is exactly the point.
 - [x] Home, About, Contact, News index, post pages, 404, RSS, sitemap
 - [x] Extractor with provenance frontmatter and duplicate detection
 - [x] Apache vhost + deploy script
-- [ ] **Review the 22 distinct posts** and publish the ones worth keeping
-      (`draft: true` → `draft: false`). 11 more are flagged `SUPERSEDED`.
+- [x] Reviewed the 22 distinct posts. **4 published**: the new-location
+      announcement, both Coldest Night posts, and "Distinctiveness". The rest
+      are held as drafts — they are dated "come this Sunday" notices, and six of
+      them advertise the old address. Flip individually after review.
 - [ ] Review `src/content/pages/support.md` (giving/money) and publish
-- [ ] Resolve the content decisions below
+- [x] Address conflict resolved — see below
 - [ ] Real logo asset — currently the 192px favicon scaled down
 - [ ] Photographs: the old site is thin on them. Worth asking the congregation.
 
-### Phase 3 — Cut over
+### Phase 3 — Cut over ← **in progress**
 
 - [ ] `npm run build` and review `dist/` locally (`npm run preview`)
 - [ ] Create `/var/www/thebridgehuntsville` on the droplet, owned by `www-data`
@@ -143,18 +145,19 @@ returns immediately. Keep it that way until Phase 4.
 
 These are **not** things I can settle from the code. Each blocks Phase 2.
 
-### 1. The meeting address contradicts itself ⚠️
+### 1. The meeting address ✅ resolved 2026-09-06
 
-The old `/contact/` page says **21 Veterans Way (Royal Canadian Legion Branch
-232)** and shows a map image of it. But the newest posts — 2026-04-19 onward,
-"Welcome to our new location!" — say the church now meets at **15 Cann Street**
-(the old Freshco, also The Table thrift store and food bank).
+The old `/contact/` page still advertised **21 Veterans Way (Royal Canadian
+Legion Branch 232)** with a map image of it. James confirmed the church has in
+fact moved to **15 Cann Street** and that every reference to Veterans Way should
+go. Actions taken:
 
-`src/site.config.ts` currently uses **15 Cann Street** on the basis that the
-posts are five months newer than the contact page. **Please confirm.** Getting
-this wrong sends visitors to the wrong building on a Sunday morning.
-
-The old contact page's map image is of the old location and should not be reused.
+- `src/site.config.ts` holds 15 Cann Street; `/contact/` is generated from it
+- the extracted `pages/contact.md` was **deleted**, and `7ca6c-contact` added to
+  the extractor's skip list so a re-run cannot put the wrong address back
+- the four `21VeteransWayMap*.png` images were deleted
+- six older posts that advertise the Legion are marked
+  `draft: true # DO NOT PUBLISH` and stay in the repo as history only
 
 ### 2. What replaces `announce@`
 

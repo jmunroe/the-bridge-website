@@ -12,11 +12,12 @@ export const site = {
     'The Bridge is an independent congregation in Huntsville, Ontario. ' +
     'We are followers of Jesus Christ seeking to worship and serve God, together.',
 
-  // ⚠️ CONFLICT CARRIED OVER FROM WORDPRESS — needs confirming before launch.
-  // The old /contact/ page still said "21 Veterans Way (Royal Canadian Legion
-  // Branch 232)", but the newest posts (2026-04-19 onward, "Welcome to our new
-  // location!") announce a move to 15 Cann Street. The newer one is used here.
-  // See PLAN.md "Content decisions needed".
+  // The church moved here from 21 Veterans Way (Royal Canadian Legion Branch
+  // 232). The old WordPress /contact/ page was never updated and still showed
+  // the Legion address and a map of it; James confirmed 2026-09-06 that the
+  // move is real and every reference to Veterans Way should be gone. The stale
+  // page and its map images were deleted rather than migrated, and the older
+  // posts that advertise the Legion are held as permanent drafts.
   address: {
     line1: '15 Cann Street',
     city: 'Huntsville',

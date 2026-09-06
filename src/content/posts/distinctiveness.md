@@ -2,7 +2,7 @@
 title: "Distinctiveness"
 date: "2025-03-22T19:06:21"
 description: "The most important thing about The Bridge isn’t distinctive: Every Christian group needs God’s living Word at the center of everything we are, and everything we"
-draft: true # review before publishing
+draft: false
 wordpress:
   id: 866
   link: "https://thebridgehuntsville.ca/distinctiveness/"

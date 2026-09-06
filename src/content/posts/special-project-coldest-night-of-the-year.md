@@ -2,7 +2,7 @@
 title: "Special Project: The Table"
 date: "2026-01-23T22:10:15"
 description: "God uses The Table food bank in Huntsville to meet many local needs. It’s our privilege to participate in God’s work by supporting local ministries like The Tab"
-draft: true # review before publishing
+draft: false
 wordpress:
   id: 1180
   link: "https://thebridgehuntsville.ca/coldest/"

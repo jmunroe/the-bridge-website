@@ -37,7 +37,10 @@ export const site = {
   email: 'Info@TheBridgeHuntsville.ca',
 
   // The members' app (#120). Kept noindex; linked, not promoted.
-  appUrl: 'https://thebridgeapp.netlify.app',
+  // This must match the app's actual deploy URL — it is referenced in
+  // the-bridge-app's netlify.toml. Do not guess it: thebridgeapp.netlify.app is
+  // an unrelated person's site that also returns 200.
+  appUrl: 'https://thebridgehuntsville.netlify.app',
 
   // Carried from the Neve theme so the new site stays recognisable.
   colors: {
